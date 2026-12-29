@@ -1,0 +1,38 @@
+
+.panel-parent{
+    position: absolute;
+    max-width: 500px;    
+    left: 50%;
+    top: 50%;
+    transform: translate(-50% ,-50%);   
+    padding: 1.5rem 2rem; 
+    border: 2px dotted black;    
+    background-color: #ffffff;
+}
+
+.panel-child{
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.todo-panel-layout{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 2rem;
+}
+
+.todo-completed{
+    text-decoration: line-through;
+}
+
+.error-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .error-message{
+        color: #ff0000;
+    }
+}
