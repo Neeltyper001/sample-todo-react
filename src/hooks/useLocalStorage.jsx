@@ -6,6 +6,7 @@ export const UseLocalStorage = ()=>{
         renderPanel : false,
         mode: "CREATE",
         isFilter: false,
+        filterType: "ALL",
         currentData: null
     })    
 
@@ -23,24 +24,24 @@ export const UseLocalStorage = ()=>{
         switch(TYPE){
             case "ALL": 
                 updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
-                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: false}))                
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: false,filterType: "ALL"}))                
                 break;
             
             case "PENDING":
                 updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
                 updatedTodos = updatedTodos.filter( todo => !todo.isCompleted )
-                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: true}))
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: true,filterType: "PENDING"}))
                 break;
 
             case "COMPLETED":
                 updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
                 updatedTodos = updatedTodos.filter( todo => todo.isCompleted )
-                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: true}))
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: true,filterType: "COMPLETED"}))
                 break;
 
             default:
                 updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
-                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: false}))                
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: false,filterType: "ALL"}))                
                 break;
         }
     }
@@ -107,7 +108,8 @@ export const UseLocalStorage = ()=>{
     },[todoState])
 
 
-    return [todoState , 
+    return [
+        todoState , 
         createOrUpdateTodoLocalStorage, 
         cancelTodoLocalStorage, 
         addOrUpdateTodoLocalStorage, 

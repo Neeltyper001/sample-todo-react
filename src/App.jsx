@@ -3,7 +3,7 @@ import { TodoPanel } from "./component/todopanel"
 import { UseLocalStorage } from "./hooks/useLocalStorage"
 import "./App.css"
 const App = ()=>{
-  const [{todos, renderPanel, currentData, mode} , 
+  const [{todos, renderPanel, currentData, mode, filterType} , 
     createOrUpdateTodoLocalStorage, 
     cancelTodoLocalStorage, 
     addOrUpdateTodoLocalStorage, 
@@ -18,9 +18,9 @@ const App = ()=>{
       <h2>Todo Container</h2>
       <div className="main-button-containers">
         <button onClick={()=>{createOrUpdateTodoLocalStorage("CREATE", {})}}>+ Create todo</button>
-        <button onClick={()=>{filterTodo("ALL")}}>All</button>
-        <button onClick={()=>{filterTodo("PENDING")}}>Pending</button>
-        <button onClick={()=>{filterTodo("COMPLETED")}}>Completed</button>
+        <button onClick={()=>{filterTodo("ALL")}}>All {`${filterType === "ALL" ? "("+todos.length+")": ""}`}</button>
+        <button onClick={()=>{filterTodo("PENDING")}}>Pending {`${filterType === "PENDING" ? "("+todos.length+")": ""}`}</button>
+        <button onClick={()=>{filterTodo("COMPLETED")}}>Completed {`${filterType === "COMPLETED" ? "("+todos.length+")": ""}`}</button>
       </div>
       <div>
         { 
