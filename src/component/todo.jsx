@@ -1,5 +1,5 @@
 import './index.css'
-export const Todo = ({id , title, description, timeStamp, isCompleted, removeTodoFromLocalStorage, handleCompleteStatus })=>{    
+export const Todo = ({id , title, description, timeStamp, isCompleted, createOrUpdateTodoLocalStorage, removeTodoFromLocalStorage, handleCompleteStatus })=>{    
     return (
         <li key={id}>
             <div>
@@ -9,8 +9,12 @@ export const Todo = ({id , title, description, timeStamp, isCompleted, removeTod
                     <p className={isCompleted ? "todo-completed" : ""}>{description}</p>
                     <time>{timeStamp}</time>
                 </div>
-                <button onClick={removeTodoFromLocalStorage}>Remove</button>
+                <div>
+
+                <button onClick={removeTodoFromLocalStorage}>Remove</button>           
+                <button onClick={createOrUpdateTodoLocalStorage}>Edit</button>                
                 <button onClick={handleCompleteStatus}>{ isCompleted ? "Pending" : "Done"}</button>                
+                </div>
             </div>
         </li>
     )

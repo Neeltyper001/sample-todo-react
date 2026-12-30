@@ -3,28 +3,46 @@ import {useEffect, useState } from "react";
 export const UseLocalStorage = ()=>{    
     const [todoState, setTodoState] = useState({
         todos: JSON.parse(localStorage.getItem('todos')) || [],
-        renderPanel : false,                       
+        renderPanel : false,
+        mode: "CREATE",
+        currentData: null
     })    
 
-    const createTodoLocalStorage = ()=>{
-        setTodoState(prev => ({...prev,renderPanel: !prev.renderPanel}))
+    const createOrUpdateTodoLocalStorage = (mode,currentData=null)=>{
+            setTodoState(prev => ({...prev,renderPanel: !prev.renderPanel, mode, currentData}))
     }
+
 
     const cancelTodoLocalStorage = ()=>{
         setTodoState(prev => ({...prev,renderPanel: false}))
     }
+
  
-    const addTodoToLocalStorage = (todo)=>{
-        if (!todo){
-            return
-        }        
-        setTodoState((prev) => 
-        {
-            const prevTodos = [...prev.todos]
-            prevTodos.push(todo)
-            return {...prev,todos: prevTodos,renderPanel: !prev.renderPanel}
+    const addOrUpdateTodoLocalStorage = (todo)=>{
+        console.log(todo)    
+        
+        if (todoState.mode === "CREATE"){
+            setTodoState((prev) => 
+            {
+                const prevTodos = [...prev.todos]
+                prevTodos.push(todo)
+                return {...prev,todos: prevTodos,renderPanel: !prev.renderPanel}
+            }
+            )
         }
-        )
+
+        else{
+            const prevTodos = [...todoState.todos]
+            let todoToUpdate = prevTodos.find(x => x.id === todoState.currentData.id);
+        // changes the status of completion            
+
+            const todoToUpdateIndex = prevTodos.findIndex(x => x.id === todoState.currentData.id)
+            const updatedTodo = {...todoToUpdate, title: todo.title, description: todo.description}
+            prevTodos[todoToUpdateIndex] = updatedTodo
+
+        // prevTodos has now updated status
+            setTodoState(prev => ({...prev, todos: prevTodos,renderPanel: !prev.renderPanel}))  
+        }        
     }
 
     const removeTodoFromLocalStorage = (todo_id)=>{
@@ -61,7 +79,7 @@ export const UseLocalStorage = ()=>{
     },[todoState.todos])
 
 
-    return [todoState , createTodoLocalStorage, cancelTodoLocalStorage, addTodoToLocalStorage, removeTodoFromLocalStorage,handleCompleteStatus]
+    return [todoState , createOrUpdateTodoLocalStorage, cancelTodoLocalStorage, addOrUpdateTodoLocalStorage, removeTodoFromLocalStorage,handleCompleteStatus]
         
     
 }

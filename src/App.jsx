@@ -3,13 +3,13 @@ import { TodoPanel } from "./component/todopanel"
 import { UseLocalStorage } from "./hooks/useLocalStorage"
 
 const App = ()=>{
-  const [{todos, renderPanel} , createTodoLocalStorage, cancelTodoLocalStorage, addTodoToLocalStorage, removeTodoFromLocalStorage, handleCompleteStatus] = UseLocalStorage()  
+  const [{todos, renderPanel, currentData, mode} , createOrUpdateTodoLocalStorage, cancelTodoLocalStorage, addOrUpdateTodoLocalStorage, removeTodoFromLocalStorage, handleCompleteStatus] = UseLocalStorage()  
 
   return (
     <div className="layout">
       <h1>To do Notes</h1>
       <h2>Todo Container</h2>
-      <button onClick={createTodoLocalStorage}>+ Create todo</button>
+      <button onClick={()=>{createOrUpdateTodoLocalStorage("CREATE", {})}}>+ Create todo</button>
       <div>
         { 
           todos.length === 0 ? <h3>No todo exist </h3> :
@@ -23,12 +23,18 @@ const App = ()=>{
                 timeStamp={todo.timeStamp} 
                 removeTodoFromLocalStorage={()=>{removeTodoFromLocalStorage(todo.id)}}
                 handleCompleteStatus={()=>{handleCompleteStatus(todo.id)}}
-
+                createOrUpdateTodoLocalStorage={()=>{createOrUpdateTodoLocalStorage("UPDATE",{
+                  id: todo.id, 
+                  title: todo.title, 
+                  description: todo.description, 
+                  isCompleted: todo.isCompleted,
+                  timeStamp: todo.timeStamp
+                })}}
                 />)}
           </ul>
         }
       </div>
-      { renderPanel  && <TodoPanel  addTodoToLocalStorage={addTodoToLocalStorage} cancelTodoLocalStorage={cancelTodoLocalStorage}/>}
+      { renderPanel  && <TodoPanel currentData={currentData} mode={mode} addOrUpdateTodoLocalStorage={addOrUpdateTodoLocalStorage} cancelTodoLocalStorage={cancelTodoLocalStorage}/>}
     </div>
       
 )
