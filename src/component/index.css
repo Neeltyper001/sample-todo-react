@@ -52,6 +52,7 @@ ul{
 }
 
 .todo{
+    margin: 1rem 0;
     border: 2px solid black;
     padding: 1rem 1.5rem;
     border-radius: 10px;
