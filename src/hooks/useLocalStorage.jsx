@@ -5,6 +5,7 @@ export const UseLocalStorage = ()=>{
         todos: JSON.parse(localStorage.getItem('todos')) || [],
         renderPanel : false,
         mode: "CREATE",
+        isFilter: false,
         currentData: null
     })    
 
@@ -17,6 +18,32 @@ export const UseLocalStorage = ()=>{
         setTodoState(prev => ({...prev,renderPanel: false}))
     }
 
+    const filterTodo = (TYPE)=>{        
+        let updatedTodos = null
+        switch(TYPE){
+            case "ALL": 
+                updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: false}))                
+                break;
+            
+            case "PENDING":
+                updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
+                updatedTodos = updatedTodos.filter( todo => !todo.isCompleted )
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: true}))
+                break;
+
+            case "COMPLETED":
+                updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
+                updatedTodos = updatedTodos.filter( todo => todo.isCompleted )
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: true}))
+                break;
+
+            default:
+                updatedTodos = JSON.parse(localStorage.getItem('todos')) || []
+                setTodoState(prev => ({...prev,todos: updatedTodos,isFilter: false}))                
+                break;
+        }
+    }
  
     const addOrUpdateTodoLocalStorage = (todo)=>{
         console.log(todo)    
@@ -74,12 +101,20 @@ export const UseLocalStorage = ()=>{
         setTodoState(prev => ({...prev, todos: prevTodos}))
     }
 
-    useEffect(()=>{        
-        localStorage.setItem('todos',JSON.stringify(todoState.todos))
-    },[todoState.todos])
+    useEffect(()=>{         
+        if(!todoState.isFilter)
+            localStorage.setItem('todos',JSON.stringify(todoState.todos))
+    },[todoState])
 
 
-    return [todoState , createOrUpdateTodoLocalStorage, cancelTodoLocalStorage, addOrUpdateTodoLocalStorage, removeTodoFromLocalStorage,handleCompleteStatus]
+    return [todoState , 
+        createOrUpdateTodoLocalStorage, 
+        cancelTodoLocalStorage, 
+        addOrUpdateTodoLocalStorage, 
+        removeTodoFromLocalStorage,
+        handleCompleteStatus, 
+        filterTodo
+    ]
         
     
 }

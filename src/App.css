@@ -1,3 +1,6 @@
-.layout{
-    position:relative;
+.main-button-containers{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
 }
