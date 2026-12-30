@@ -36,3 +36,24 @@
         color: #ff0000;
     }
 }
+
+.todo-buttons-container{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .5rem;
+}
+
+ul{
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.todo{
+    border: 2px solid black;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+}
+
